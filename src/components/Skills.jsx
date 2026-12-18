@@ -48,62 +48,47 @@ const skillGroups = [
   },
 ];
 
+const letters = ["A", "B", "C", "D"];
+const chips = ["bg-chip-orange", "bg-chip-green", "bg-chip-pink", "bg-chip-blue"];
+
 function Skills() {
   return (
     <SectionWrapper>
-      <section
-        id="skills"
-        className="bg-[#f4f4f4] py-32 border-t border-zinc-200"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-          {/* Section Tracker Marker updated for order */}
-          <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">
-            03 // Technical Expertise
-          </p>
-
-          {/* Crisp, Highly Visible Heading */}
-          <h2 className="text-5xl font-light mb-16 text-zinc-900">
+      <section id="skills" className="bg-white text-ink py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-5 md:px-6">
+          {/* Section Header */}
+          <p className="text-sm text-ink/50 mb-3">03 // Technical Expertise</p>
+          <h2 className="text-3xl md:text-5xl font-normal tracking-tight mb-14">
             Technology Stack
           </h2>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Joined panel, one cell per group */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 bg-paper border border-line rounded-2xl overflow-hidden">
             {skillGroups.map((group, index) => (
               <div
                 key={index}
-                className="bg-white border border-zinc-200 p-8 rounded-3xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.03)] transition-all duration-300 flex flex-col justify-between"
+                className="relative p-6 md:p-7 flex flex-col gap-8 border-line border-b md:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0 last:border-b-0 md:[&:nth-last-child(2)]:border-b-0"
               >
-                <div>
-                  {/* Category Title */}
-                  <h3 className="text-xl font-semibold mb-6 text-zinc-800 tracking-tight">
-                    {group.title}
-                  </h3>
-
-                  {/* Skills Badges Grid */}
-                  <div className="flex flex-wrap gap-2.5">
-                    {group.skills.map((skill, i) => (
-                      <span
-                        key={i}
-                        className="
-                          border 
-                          border-zinc-200 
-                          bg-zinc-50/50 
-                          text-zinc-700 
-                          text-xs 
-                          font-medium 
-                          px-3.5 
-                          py-2 
-                          rounded-xl
-                          hover:border-zinc-400
-                          hover:bg-zinc-100
-                          transition-colors
-                          duration-200
-                        "
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+                <div className="flex items-center justify-between">
+                  <span className="h-10 w-10 rounded-full bg-white flex items-center justify-center text-sm">
+                    {letters[index]}
+                  </span>
+                  <span className={`h-2 w-2 ${chips[index]}`} />
                 </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {group.skills.map((skill, i) => (
+                    <span
+                      key={i}
+                      className="bg-white text-ink text-xs px-3 py-1.5 rounded-full hover:bg-ink hover:text-white transition-colors duration-200"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Category Title */}
+                <h3 className="mt-auto text-ink/60 text-[15px]">{group.title}</h3>
               </div>
             ))}
           </div>

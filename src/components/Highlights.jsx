@@ -6,29 +6,27 @@ function Highlights() {
     { value: "2", label: "Domains (Java + ML)" },
   ];
 
+  // Rendered twice so the marquee loops seamlessly
+  const row = (hidden) =>
+    stats.map((item, index) => (
+      <span key={`${hidden}-${index}`} aria-hidden={hidden} className="flex items-baseline gap-2 shrink-0 pr-12">
+        <span className="font-medium text-ink">{item.value}</span>
+        <span className="text-ink/50">{item.label}</span>
+      </span>
+    ));
+
   return (
-    <section className="bg-[#0a0a0a] py-20">
-      <div className="max-w-6xl mx-auto px-6">
-
-        <div className="grid md:grid-cols-4 gap-6">
-
-          {stats.map((item, index) => (
-            <div
-              key={index}
-              className="bg-white/5 border border-white/10 rounded-3xl p-8 text-center"
-            >
-              <h3 className="text-4xl font-bold text-white">
-                {item.value}
-              </h3>
-
-              <p className="text-gray-400 mt-2">
-                {item.label}
-              </p>
-            </div>
-          ))}
-
+    <section className="bg-paper border-y border-line py-5 overflow-hidden">
+      <div className="flex items-center">
+        <span aria-hidden="true" className="shrink-0 pl-5 md:pl-6 pr-8 text-ink/40 text-lg">✱</span>
+        <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+          <div className="flex w-max animate-marquee text-[15px]">
+            {row(false)}
+            {row(true)}
+            {row(true)}
+            {row(true)}
+          </div>
         </div>
-
       </div>
     </section>
   );
