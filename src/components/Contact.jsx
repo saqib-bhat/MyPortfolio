@@ -1,77 +1,60 @@
 import SectionWrapper from "./SectionWrapper";
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight } from "react-icons/fa";
+
+const links = [
+  {
+    label: "Email",
+    value: "saqib.bhat.x@gmail.com",
+    href: "mailto:saqib.bhat.x@gmail.com",
+    Icon: FaEnvelope,
+  },
+  {
+    label: "GitHub",
+    value: "@saqib-bhat",
+    href: "https://github.com/saqib-bhat",
+    Icon: FaGithub,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    value: "in/saqib-bhat-ai",
+    href: "https://www.linkedin.com/in/saqib-bhat-ai/",
+    Icon: FaLinkedin,
+    external: true,
+  },
+];
 
 function Contact() {
   return (
     <SectionWrapper>
-      <section
-        id="contact"
-        className="bg-[#ececec] py-32 border-t border-gray-200"
-      >
-        <div className="max-w-6xl mx-auto px-6">
-          {/* Section Number - Muted gray for small metadata */}
-          <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">
-            05 // Contact
-          </p>
-
-          {/* Main Heading - Highly visible deep dark tone */}
-          <h2 className="text-5xl font-light mb-12 text-zinc-900">
+      <section id="contact" className="bg-white text-ink py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-5 md:px-6">
+          {/* Section Header */}
+          <p className="text-sm text-ink/50 mb-3">05 // Contact</p>
+          <h2 className="text-4xl md:text-6xl font-normal tracking-tight mb-14">
             Let's Connect
           </h2>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            
-            {/* Email Card */}
-            <a
-              href="mailto:saqib.bhat.x@gmail.com"
-              className="bg-white border border-gray-200 p-8 transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm"
-            >
-              {/* Icon is styled with a subtle dark gray */}
-              <FaEnvelope size={30} className="text-zinc-700" />
-              <h3 className="mt-4 font-semibold text-zinc-900">
-                Email
-              </h3>
-              <p className="text-sm text-zinc-500 mt-1">
-                saqib.bhat.x@gmail.com
-              </p>
-            </a>
-
-            {/* GitHub Card */}
-            <a
-              href="https://github.com/saqib-bhat"
-              target="_blank"
-              rel="noreferrer"
-              className="bg-white border border-gray-200 p-8 transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm"
-            >
-              <FaGithub size={30} className="text-zinc-700" />
-              <h3 className="mt-4 font-semibold text-zinc-900">
-                GitHub
-              </h3>
-              <p className="text-sm text-zinc-500 mt-1">
-                @saqib-bhat
-              </p>
-            </a>
-
-            {/* LinkedIn Card */}
-            <a
-              href="https://www.linkedin.com/in/saqib-bhat-ai/"
-              target="_blank"
-              rel="noreferrer"
-              className="bg-white border border-gray-200 p-8 transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm"
-            >
-              <FaLinkedin size={30} className="text-zinc-700" />
-              <h3 className="mt-4 font-semibold text-zinc-900">
-                LinkedIn
-              </h3>
-              <p className="text-sm text-zinc-500 mt-1">
-                in/saqib-bhat-ai
-              </p>
-            </a>
-
+          <div className="border-b border-line">
+            {links.map(({ label, value, href, Icon, external }) => (
+              <a
+                key={label}
+                href={href}
+                {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="group flex items-center gap-5 py-6 border-t border-line"
+              >
+                <span className="h-11 w-11 shrink-0 rounded-full bg-paper flex items-center justify-center group-hover:bg-ink group-hover:text-white transition-colors duration-300">
+                  <Icon size={18} />
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-lg md:text-xl font-medium">{label}</span>
+                  <span className="block text-sm text-ink/50 truncate">{value}</span>
+                </span>
+                <FaArrowRight className="shrink-0 text-ink/30 group-hover:text-ink group-hover:translate-x-1 transition-all duration-300" />
+              </a>
+            ))}
           </div>
-   
         </div>
-        
       </section>
     </SectionWrapper>
   );

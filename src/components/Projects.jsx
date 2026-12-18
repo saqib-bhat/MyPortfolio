@@ -78,133 +78,71 @@ const javaProjects = [
   },
 ];
 
-function ProjectCard({ project, index, scope }) {
+const chipColors = [
+  "bg-chip-orange",
+  "bg-chip-green",
+  "bg-chip-blue",
+  "bg-chip-pink",
+  "bg-chip-red",
+];
+
+function ProjectRow({ project, index, scope }) {
   return (
     <motion.div
-      whileHover={{
-        y: -10,
-        scale: 1.01,
-      }}
-      transition={{
-        duration: 0.3,
-      }}
-      className="
-        group
-        relative
-        overflow-hidden
-        rounded-3xl
-        border
-        border-zinc-200
-        bg-white
-        p-8
-        transition-all
-        duration-500
-        hover:border-blue-500/40
-        hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)]
-        flex
-        flex-col
-        justify-between
-      "
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5 }}
+      className="group grid grid-cols-[2.5rem_1fr] md:grid-cols-[3.5rem_1fr_1fr] gap-x-4 md:gap-x-8 gap-y-5 py-8 border-t border-line"
     >
-      {/* Subtle Glow Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-indigo-500/5 opacity-0 group-hover:opacity-100 transition duration-500" />
+      {/* Number */}
+      <span className="text-ink/40 text-[15px] pt-1">
+        {String(index + 1).padStart(2, "0")}
+      </span>
 
-      <div className="relative z-10 flex flex-col h-full justify-between">
-        <div>
-          {/* System Label */}
-          <span className="text-[10px] font-mono text-zinc-400 block mb-4 uppercase tracking-[0.25em]">
-            {scope} // System_0{index + 1}
-          </span>
+      {/* Title + description */}
+      <div>
+        <span className="text-xs text-ink/40 block mb-2 uppercase tracking-[0.2em]">
+          {scope} // System_0{index + 1}
+        </span>
+        <h4 className="text-xl md:text-2xl font-medium tracking-tight mb-3">
+          {project.title}
+        </h4>
+        <p className="text-ink/60 text-sm leading-relaxed">{project.description}</p>
+      </div>
 
-          {/* Title */}
-          <h4 className="text-2xl font-semibold mb-4 text-zinc-900 tracking-tight">
-            {project.title}
-          </h4>
-
-          {/* Description */}
-          <p className="text-zinc-600 mb-8 text-sm leading-relaxed">
-            {project.description}
-          </p>
+      {/* Tech + links */}
+      <div className="col-start-2 md:col-start-3 flex flex-col justify-between gap-6">
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          {project.tech.map((tech, idx) => (
+            <span key={idx} className="flex items-center gap-1.5 text-sm text-ink/70">
+              <span className={`h-1.5 w-1.5 ${chipColors[idx % chipColors.length]}`} />
+              {tech}
+            </span>
+          ))}
         </div>
 
-        <div>
-          {/* Technologies Tag Group */}
-          <div className="flex flex-wrap gap-2 mb-8">
-            {project.tech.map((tech, idx) => (
-              <span
-                key={idx}
-                className="
-                  border
-                  border-zinc-200
-                  bg-zinc-100/80
-                  text-zinc-700
-                  text-[10px]
-                  font-mono
-                  px-3
-                  py-1.5
-                  rounded-md
-                  uppercase
-                  tracking-wider
-                "
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+        <div className="flex gap-3">
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-ink text-white text-sm px-5 py-2.5 rounded-full hover:bg-black"
+          >
+            Source Code
+          </a>
 
-          {/* Action Buttons Container */}
-          <div className="flex gap-3 pt-4 border-t border-zinc-100">
+          {/* Render Live Demo button only if demo property exists */}
+          {project.demo && (
             <a
-              href={project.github}
+              href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="
-                bg-zinc-900
-                text-white
-                font-medium
-                text-[11px]
-                tracking-wider
-                uppercase
-                px-5
-                py-3
-                rounded-xl
-                hover:bg-zinc-800
-                transition
-                text-center
-                flex-1
-              "
+              className="bg-white border border-line text-ink text-sm px-5 py-2.5 rounded-full hover:border-ink"
             >
-              Source Code
+              Live Demo
             </a>
-
-            {/* Render Live Demo button only if demo property exists */}
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="
-                  border
-                  border-zinc-200
-                  text-zinc-600
-                  hover:text-zinc-900
-                  hover:border-zinc-400
-                  font-medium
-                  text-[11px]
-                  tracking-wider
-                  uppercase
-                  px-5
-                  py-3
-                  rounded-xl
-                  transition
-                  text-center
-                  flex-1
-                "
-              >
-                Live Demo
-              </a>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </motion.div>
@@ -213,56 +151,39 @@ function ProjectCard({ project, index, scope }) {
 
 export default function Projects() {
   return (
-    <section
-      id="projects"
-      className="relative bg-[#f6f6f6] py-32 border-t border-zinc-200"
-    >
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="projects" className="relative bg-white text-ink py-24 md:py-32">
+      <div className="max-w-7xl mx-auto px-5 md:px-6">
         {/* Section Header */}
-        <div className="mb-20">
-          <p className="text-xs font-mono tracking-[0.25em] uppercase text-zinc-500 mb-3">
-            02 // Featured Work
-          </p>
-
-          <h2 className="text-5xl md:text-6xl font-light tracking-tight text-zinc-900">
+        <div className="mb-14">
+          <p className="text-sm text-ink/50 mb-3">02 // Featured Work</p>
+          <h2 className="text-3xl md:text-5xl font-normal tracking-tight">
             Engineering Case Studies
           </h2>
         </div>
 
-        {/* Stacked Layout Structure */}
-        <div className="space-y-24">
+        <div className="space-y-20">
           {/* ML Projects Category */}
           <div>
-            <h3 className="text-2xl font-semibold text-zinc-800 border-b border-zinc-200 pb-4 mb-8">
+            <h3 className="flex items-center gap-2 text-[15px] text-ink/60 mb-4">
+              <span className="h-2 w-2 bg-chip-green" />
               Machine Learning & AI Systems
             </h3>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="border-b border-line">
               {mlProjects.map((project, index) => (
-                <ProjectCard
-                  key={`ml-${index}`}
-                  project={project}
-                  index={index}
-                  scope="ML_ARCH"
-                />
+                <ProjectRow key={`ml-${index}`} project={project} index={index} scope="ML_ARCH" />
               ))}
             </div>
           </div>
 
           {/* Java Projects Category */}
           <div>
-            <h3 className="text-2xl font-semibold text-zinc-800 border-b border-zinc-200 pb-4 mb-8">
+            <h3 className="flex items-center gap-2 text-[15px] text-ink/60 mb-4">
+              <span className="h-2 w-2 bg-chip-orange" />
               Software Engineering Projects
             </h3>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="border-b border-line">
               {javaProjects.map((project, index) => (
-                <ProjectCard
-                  key={`java-${index}`}
-                  project={project}
-                  index={index}
-                  scope="PRJ_SYS"
-                />
+                <ProjectRow key={`java-${index}`} project={project} index={index} scope="PRJ_SYS" />
               ))}
             </div>
           </div>

@@ -1,55 +1,51 @@
 function Navbar() {
   return (
-    <nav className="fixed top-0 w-full backdrop-blur-md bg-white/70 border-b border-zinc-200/50 shadow-[0_2px_20px_rgba(0,0,0,0.02)] z-50">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <nav className="fixed top-0 w-full bg-[#ececec]/80 backdrop-blur-md z-50">
+      <div className="max-w-7xl mx-auto px-5 md:px-6 py-4 flex justify-between items-center gap-4">
+        {/* Brand */}
+        <a href="#home" className="text-lg md:text-xl font-medium tracking-tight text-ink select-none">
+          SAQIB RASHID BHAT
+        </a>
 
-        {/* Premium Brand Logo Sign-off */}
-        <h1 className="text-4xl font-bold tracking-[0.15em] font-mono text-zinc-900 select-none">
-          SAQIB RASHID BHAT<span className="text-blue-500"></span>
-        </h1>
-
-        {/* Clean, Modern Navigation Menu List */}
-        <ul className="hidden md:flex items-center gap-8 font-mono text-[15px] font-medium uppercase tracking-wider text-zinc-700">
-          <li>
-            <a href="#home" className="hover:text-zinc-900 transition-colors duration-200">
+        {/* Navigation */}
+        <ul className="flex items-center gap-6 md:gap-8 text-[15px] text-ink">
+          <li className="hidden md:block">
+            <a href="#home" className="hover:text-ink/50 transition-colors duration-200">
               Home
             </a>
           </li>
-            <li>
-            <a href="#about" className="hover:text-zinc-900 transition-colors duration-200">
+          <li className="hidden md:block">
+            <a href="#about" className="hover:text-ink/50 transition-colors duration-200">
               About
             </a>
           </li>
-          <li>
-            <a href="#projects" className="hover:text-zinc-900 transition-colors duration-200">
+          <li className="hidden md:block">
+            <a href="#projects" className="hover:text-ink/50 transition-colors duration-200">
               Projects
             </a>
           </li>
-
-          <li>
-            <a href="#skills" className="hover:text-zinc-900 transition-colors duration-200">
+          <li className="hidden md:block">
+            <a href="#skills" className="hover:text-ink/50 transition-colors duration-200">
               Skills
             </a>
           </li>
-
-          <li>
-            <a href="#experience" className="hover:text-zinc-900 transition-colors duration-200">
+          <li className="hidden md:block">
+            <a href="#experience" className="hover:text-ink/50 transition-colors duration-200">
               Journey
             </a>
           </li>
-         
 
-          {/* Premium Standalone Button Style for Contact */}
+          {/* Pill button with status dot */}
           <li>
-            <a 
-              href="#contact" 
-              className="bg-zinc-950 text-white px-10 py-4 rounded-full hover:bg-zinc-800 shadow-sm transition-all duration-200"
+            <a
+              href="#contact"
+              className="flex items-center gap-2.5 bg-white text-ink px-5 py-2.5 rounded-full hover:shadow-[0_4px_20px_rgba(0,0,0,0.06)]"
             >
+              <span className="h-2 w-2 rounded-full bg-chip-green" />
               Contact
             </a>
           </li>
         </ul>
-
       </div>
     </nav>
   );

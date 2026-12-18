@@ -19,44 +19,36 @@ const journey = [
 function Experience() {
   return (
     <SectionWrapper>
-      <section
-        id="experience"
-        className="bg-[#f1f1f1] py-32 border-t border-gray-200"
-      >
-        <div className="max-w-6xl mx-auto px-6">
-          {/* Metadata tracking tag */}
-          <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">
-            03 // Career Progression
-          </p>
-
-          {/* Main heading matches other light sections */}
-          <h2 className="text-5xl font-light mb-20 text-zinc-900">
+      <section id="experience" className="bg-white text-ink py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-5 md:px-6">
+          {/* Section Header */}
+          <p className="text-sm text-ink/50 mb-3">03 // Career Progression</p>
+          <h2 className="text-3xl md:text-5xl font-normal tracking-tight mb-14">
             Professional Journey
           </h2>
 
-          <div className="space-y-12">
+          <div className="border-b border-line">
             {journey.map((item, index) => (
               <div
                 key={index}
-                className="border-l-2 border-zinc-300 pl-8 relative group hover:border-zinc-900 transition-colors duration-300"
+                className="grid grid-cols-[2.5rem_1fr] md:grid-cols-[3.5rem_1fr_14rem] gap-x-4 md:gap-x-8 gap-y-2 py-8 border-t border-line"
               >
-                {/* Timeline Node Highlight - subtle detail */}
-                <div className="absolute w-2.5 h-2.5 bg-zinc-300 rounded-full -left-[6px] top-1.5 group-hover:bg-zinc-900 transition-colors duration-300" />
-
-                {/* Timeline Year */}
-                <span className="text-sm font-mono font-medium text-zinc-500">
-                  {item.year}
+                <span className="text-ink/40 text-[15px] pt-1">
+                  {String(index + 1).padStart(2, "0")}
                 </span>
 
-                {/* Timeline Step Title */}
-                <h3 className="text-2xl font-semibold mt-1 text-zinc-900">
-                  {item.title}
-                </h3>
+                <div>
+                  <h3 className="text-xl md:text-2xl font-medium tracking-tight">{item.title}</h3>
+                  <p className="text-[15px] text-ink/50 mt-1">{item.company}</p>
+                  <p className="text-ink/60 text-sm mt-4 leading-relaxed max-w-3xl">
+                    {item.description}
+                  </p>
+                </div>
 
-                {/* Timeline Body Paragraph */}
-                <p className="text-zinc-600 mt-3 leading-relaxed max-w-3xl">
-                  {item.description}
-                </p>
+                {/* Year */}
+                <span className="col-start-2 md:col-start-3 row-start-2 md:row-start-1 md:text-right text-sm text-ink/50 pt-1">
+                  {item.year}
+                </span>
               </div>
             ))}
           </div>
