@@ -34,7 +34,7 @@ const mlProjects = [
     github:
       "https://github.com/saqib-bhat/Enterprise-AI-Operation-Agent",
     demo:
-      "https://entopsaiagent-frontend.onrender.com",
+      "https://entopsaiagent-musf.onrender.com",
   },
   {
     title: "Intelligent Document Q&A Assistant",
