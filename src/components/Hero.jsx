@@ -57,13 +57,13 @@ function Hero() {
           </a>
 
           <a
-            href="/Saqib_Bhat_Resume_Resume.pdf"
+            href="/Saqib_Rashid_Bhat_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
               // Prevent the default link behavior (opening the tab) from blocking the download
               const link = document.createElement("a");
-              link.href = "/Saqib_Bhat_Resume_Resume.pdf";
+              link.href = "/Saqib_Rashid_Bhat_Resume.pdf";
               link.download = "Saqib_Bhat_Resume.pdf";
               document.body.appendChild(link);
               link.click();
