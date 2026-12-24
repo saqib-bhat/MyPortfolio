@@ -3,6 +3,21 @@ import { motion } from "framer-motion";
 
 const mlProjects = [
   {
+    title: "BCITS Consumer Assistant",
+    description:
+      "AI agent chatbot built as an internship project for BCITS, Bengaluru, that answers electricity consumers' questions in English and Kannada, by text or voice. A LangChain agent combines RAG over 14 policy PDFs with SQL tools for bills, payments, and complaints, and streams answers that cite their sources. Working prototype running on fully synthetic data.",
+    tech: [
+      "Python",
+      "LangChain",
+      "Google Gemini",
+      "FastAPI",
+      "RAG",
+      "ChromaDB",
+      "PostgreSQL",
+      "Sentence Transformers",
+    ],
+  },
+  {
     title: "Enterprise AI Operations Agent",
     description:
       "Production-oriented AI agent for answering enterprise operational questions using SQL analytics, RAG, and tool-based reasoning. The system dynamically routes requests across structured data, enterprise knowledge, calculations, and analysis tools.",
@@ -123,14 +138,17 @@ function ProjectRow({ project, index, scope }) {
         </div>
 
         <div className="flex gap-3">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-ink text-white text-sm px-5 py-2.5 rounded-full hover:bg-black"
-          >
-            Source Code
-          </a>
+          {/* Render Source Code button only if the repository is public */}
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-ink text-white text-sm px-5 py-2.5 rounded-full hover:bg-black"
+            >
+              Source Code
+            </a>
+          )}
 
           {/* Render Live Demo button only if demo property exists */}
           {project.demo && (
