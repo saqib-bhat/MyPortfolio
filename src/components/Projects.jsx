@@ -36,6 +36,8 @@ const mlProjects = [
       "https://github.com/saqib-bhat/Enterprise-AI-Operation-Agent",
     demo:
       "https://entopsaiagent-musf.onrender.com",
+    video: "/operations-agent-demo.mp4",
+    poster: "/operations-agent-demo.jpg",
   },
   {
     title: "Intelligent Document Q&A Assistant",
@@ -137,6 +139,18 @@ function ProjectRow({ project, index, scope }) {
             </span>
           ))}
         </div>
+
+        {project.video && (
+          <video
+            src={project.video}
+            poster={project.poster}
+            controls
+            playsInline
+            preload="none"
+            aria-label={`${project.title} demo video`}
+            className="w-full aspect-video rounded-lg border border-line"
+          />
+        )}
 
         <div className="flex gap-3">
           {/* Render Source Code button only if the repository is public */}
